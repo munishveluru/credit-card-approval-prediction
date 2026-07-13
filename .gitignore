@@ -1,0 +1,33 @@
+# Data
+data/
+*.csv
+
+# Models
+models/*.pkl
+
+# Plots (optional - uncomment to track)
+# plots/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual env
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

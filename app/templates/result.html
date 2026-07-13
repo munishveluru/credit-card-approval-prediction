@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result — Credit Card Approval Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>💳 Prediction Result</h1>
+
+        <div class="result-card {{ 'approved' if status == 'success' else 'rejected' }}">
+            {% if status == 'success' %}
+                <div class="result-icon">✅</div>
+                <h2 class="result-text approved-text">APPROVED</h2>
+                <p>This transaction is classified as <strong>legitimate</strong>.</p>
+            {% elif status == 'danger' %}
+                <div class="result-icon">❌</div>
+                <h2 class="result-text rejected-text">REJECTED</h2>
+                <p>This transaction is flagged as <strong>potentially fraudulent</strong>.</p>
+            {% else %}
+                <div class="result-icon">⚠️</div>
+                <h2 class="result-text">ERROR</h2>
+                <p>{{ error }}</p>
+            {% endif %}
+
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-label">Confidence</span>
+                    <span class="metric-value">{{ confidence }}%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Amount</span>
+                    <span class="metric-value">${{ "%.2f"|format(amount|float) }}</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Model</span>
+                    <span class="metric-value">{{ model_name }}</span>
+                </div>
+            </div>
+
+            <div class="buttons center">
+                <a href="/" class="btn btn-primary">New Prediction</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
